@@ -55,6 +55,15 @@ CI runs syntax and unit tests on PHP 8.1 to 8.4 plus the full end-to-end suite o
 - **Links come from osTicket's help desk URL**, never from `Host` or `X-Forwarded-*`.
 - **Every invalid link gets the same neutral page.** No error tells an outsider which check failed.
 
+### Database changes are additive
+
+Rolling back a release only swaps the files, never the database. The previous version of the plugin therefore has to run on the newer schema.
+
+- Only add tables, columns and indexes. No dropping, renaming or changing the type of anything an older version reads or writes. Clean-up on uninstall is the only exception.
+- A new column is nullable or has a default, otherwise the older version can no longer insert rows.
+- Removing something takes two releases: first stop using it, drop it in a later one.
+- Before tagging a release with a schema change: install the new version, switch the files back to the previous release and check that it still reads and writes.
+
 ## Documentation
 
 Behaviour change: update `README.md` **and** `README.de.md`. Install or configuration change: `docs/INSTALL.md` **and** `docs/INSTALL.de.md`. New limitation: add it to "Known limits".
