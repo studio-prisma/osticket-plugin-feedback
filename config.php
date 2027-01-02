@@ -219,7 +219,7 @@ class FeedbackConfig extends PluginConfig
 
             'accent' => new TextboxField(array(
                 'label'         => 'Accent colour',
-                'default'       => '#330066',
+                'default'       => '#1f4e79',
                 'hint'          => 'Brand line and buttons, #rrggbb.',
                 'configuration' => array('size' => 8, 'length' => 7),
             )),

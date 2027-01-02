@@ -67,7 +67,7 @@ final class FeedbackSettings
             'no_session'     => in_array($session, array(self::SESSION_ASK, self::SESSION_REQUESTED, self::SESSION_NEVER), true)
                 ? $session : self::SESSION_ASK,
             'language'       => in_array($lang, array('de', 'en'), true) ? $lang : 'auto',
-            'accent'         => preg_match('/^#[0-9a-fA-F]{6}$/D', $accent) === 1 ? strtolower($accent) : '#330066',
+            'accent'         => preg_match('/^#[0-9a-fA-F]{6}$/D', $accent) === 1 ? strtolower($accent) : '#1f4e79',
             'subject'        => self::text($raw['subject'] ?? '', 200),
             'text'           => self::text($raw['text'] ?? '', 2000),
             'question'       => self::text($raw['question'] ?? '', 300),

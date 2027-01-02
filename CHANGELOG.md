@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **New default accent colour `#1f4e79`.** An instance without a stored colour switches to it with
+  the update. To keep the previous look, save the accent colour in the plugin settings first.
 - CI: all GitHub actions pinned to commit SHAs instead of tags; actionlint runs from the shared
   action in `github-config-security-workflow` with checksum check (security workflow v1.2.1).
 

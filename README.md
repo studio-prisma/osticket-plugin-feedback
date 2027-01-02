@@ -64,7 +64,7 @@ Step by step with checkpoints: **[docs/INSTALL.md](docs/INSTALL.md)**. Short ver
 | Closing without an agent form | ask / only when requested / never | ask |
 | Never ask for | departments, help topics, closing statuses, sender domains, own domains | departments named like "Alert"/"Protokoll", statuses named like "Duplicate"/"Spam"/"Hinfällig", own domains |
 | Texts | subject, mail text, question, line, AI notice; empty = built-in text | built-in, German (informal) or English |
-| Accent colour | `#rrggbb` | `#330066` |
+| Accent colour | `#rrggbb` | `#1f4e79` |
 
 The mail texts accept osTicket variables such as `%{ticket.number}` and `%{recipient.name.first}`.
 

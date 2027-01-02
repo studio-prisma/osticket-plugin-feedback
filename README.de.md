@@ -64,7 +64,7 @@ Schritt für Schritt mit Prüfpunkten: **[docs/INSTALL.de.md](docs/INSTALL.de.md
 | Closing without an agent form | fragen / nur wenn angefordert / nie | fragen |
 | Never ask for | Abteilungen, Hilfethemen, Status beim Schließen, Absender-Domains, eigene Domains | Abteilungen mit „Alert“/„Protokoll“ im Namen, Status mit „Duplicate“/„Spam“/„Hinfällig“ im Namen, eigene Domains |
 | Texte | Betreff, Mailtext, Frage, Zeile, KI-Hinweis; leer = eingebauter Text | eingebaut, Deutsch (du) oder Englisch |
-| Accent colour | `#rrggbb` | `#330066` |
+| Accent colour | `#rrggbb` | `#1f4e79` |
 
 Die Mailtexte verstehen osTicket-Variablen wie `%{ticket.number}` und `%{recipient.name.first}`.
 
