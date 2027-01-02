@@ -76,7 +76,7 @@ check('settings: department JSON from a multiselect, junk keys dropped', $s['exc
 check('settings: topic list from an array', $s['exclude_topics'] === array(3, 5));
 check('settings: domains cleaned, invalid dropped', $s['exclude_domains'] === array('example.com', 'corp.example'),
     json_encode($s['exclude_domains']));
-check('settings: bad accent falls back', $s['accent'] === '#330066' && FeedbackSettings::normalise(array('accent' => "#112233\n"))['accent'] === '#330066');
+check('settings: bad accent falls back', $s['accent'] === '#1f4e79' && FeedbackSettings::normalise(array('accent' => "#112233\n"))['accent'] === '#1f4e79');
 $s = FeedbackSettings::normalise(array('mode' => 'sms', 'scale' => 'hearts', 'on_bad' => 'delete', 'valid_days' => 'abc'));
 check('settings: unknown choices fall back to the defaults', $s['mode'] === 'mail' && $s['scale'] === 'thumbs'
     && $s['on_bad'] === 'reopen' && $s['valid_days'] === 14);
@@ -168,7 +168,7 @@ $mail = FeedbackMail::request($s, $de, $url, 'Example Service Desk');
 check('mail: brand line in capitals', strpos($mail['body'], 'EXAMPLE SERVICE DESK') !== false);
 check('mail: two thumb buttons', substr_count($mail['body'], '?v=') === 2 && strpos($mail['body'], '?v=1') !== false
     && strpos($mail['body'], '?v=0') !== false);
-check('mail: buttons are table cells with a background colour', substr_count($mail['body'], 'bgcolor="#330066"') === 2);
+check('mail: buttons are table cells with a background colour', substr_count($mail['body'], 'bgcolor="#1f4e79"') === 2);
 check('mail: subject carries the ticket number variable', strpos($mail['subj'], '%{ticket.number}') !== false);
 check('mail: body keeps osTicket variables', strpos($mail['body'], '%{recipient.name.first}') !== false
     && strpos($mail['body'], '%{ticket.number}') !== false);
@@ -190,7 +190,7 @@ check('mail: footer can be switched off', strpos($own['body'], 'KI-Assistent') =
 $evil = static function (int $v): string {
     return 'https://x.example/"><script>' . $v;
 };
-check('mail: URLs are attribute-escaped', strpos(FeedbackMail::buttons('thumbs', $de, $evil, '#330066'), '<script>') === false);
+check('mail: URLs are attribute-escaped', strpos(FeedbackMail::buttons('thumbs', $de, $evil, '#1f4e79'), '<script>') === false);
 $line = FeedbackMail::line($s, $de, $url);
 check('line: question and two buttons', strpos($line, $de['line']) !== false && substr_count($line, '?v=') === 2);
 $agent = FeedbackMail::agent($s, $de, 'X', '&#x1F44E; (nicht zufrieden)', "Gar <nicht> gut\nzweite Zeile", 'https://support.example.com/scp/tickets.php?id=1');
